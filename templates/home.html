@@ -1,0 +1,30 @@
+{{define "home.html"}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.Title}}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 560px; margin: 40px auto; }
+    .card { border: 1px solid #ddd; padding: 16px; border-radius: 8px; }
+    button { margin-top: 16px; padding: 10px 14px; }
+  </style>
+</head>
+<body>
+  {{if .User}}
+    <div class="card">
+      <h1>Welcome</h1>
+      <p>You are logged in as <strong>{{.User.Email}}</strong>.</p>
+      <form method="post" action="/logout">
+        <button type="submit">Logout</button>
+      </form>
+    </div>
+  {{else}}
+    <h1>Auth Demo</h1>
+    <p>You are not logged in.</p>
+    <p><a href="/login">Login</a> or <a href="/signup">Create account</a></p>
+  {{end}}
+</body>
+</html>
+{{end}}

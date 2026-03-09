@@ -1,0 +1,32 @@
+{{define "signup.html"}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.Title}}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; }
+    label { display: block; margin: 12px 0 4px; }
+    input { width: 100%; padding: 10px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 14px; }
+    .message { color: #b00020; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Create account</h1>
+  {{if .Message}}<p class="message">{{.Message}}</p>{{end}}
+  <form method="post" action="/signup">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required value="{{.Email}}" />
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required minlength="8" />
+
+    <button type="submit">Create account</button>
+  </form>
+
+  <p>Already have an account? <a href="/login">Login</a></p>
+</body>
+</html>
+{{end}}
